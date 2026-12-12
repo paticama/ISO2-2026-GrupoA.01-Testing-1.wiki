@@ -1,75 +1,46 @@
-# ISO2-2026-GrupoA01-Testing-P1 — Testing Report (Step 3)
+# ISO2-2026-GrupoA.01-Testing-1 — Problem 1: Parking Stay Cost Calculator
 
-## Work Distribution by Pairs
-
-| Step | Task | Responsible Pair |
-|---|---|---|
-| **Step 1** | Program implementation (Maven) | Pair 1 — Antonio Natán Fechete Carpea & Patricia Camacho Rivallo |
-| **Step 2** | Test case design (theoretical exercise) | Pair 2 — Åsta Emilie Bergym & Victoria Rodríguez Álamo |
-| **Step 3** | JUnit 5 implementation, Surefire & JaCoCo | Pair 3 — Alba de la Mata Domínguez & Rafael Camilo Rubio Quintero |
-
-- **Step 2 document (PDF):** [ISO2-2026-GrupoA01-Testing-P1.pdf](https://github.com/paticama/ISO2-2026-GrupoA.01-Testing-1/blob/main/ISO2-2026-GrupoA01-Testing-P1.pdf)
-- **Branching workflow:** Step 3 JUnit tests merged via PR #2 (`claude/trusting-cori-3t5n3s` → `main`), with `develop` branch present in the repository.
+**Course:** Software Engineering II (`ISO2`) — Academic Year 2026/2027  
+**Group:** `A1.01` — Superior School of Informatics (ESI), UCLM  
+**Main Project Wiki:** [ISO26-ISO2-A1.01](https://github.com/paticama/ISO26-ISO2-A1.01/wiki)
 
 ---
 
-## Test Suite Implemented (`src/test/java/iso2/grupoa01/parking`)
-
-All tests are implemented with **JUnit 5** in the same packages as the classes under test (allowing direct testing of package-private helpers), organized with `@Nested` groups matching the Step 2 design document sections and IDs (`TC-…`, `DC-…`, `MC-…`):
-
-| Test Class | Target Units | Tests | Design Sections Covered |
-|---|---|---:|---|
-| `domain/ParkingStayTest.java` | **U1, U2** (`ParkingStay`) | 37 | Sec. 4, 6 (`TC-U1-01..06`), 7 (12 pairs), 8 (`DC-01..03`), 9 (`MC-01..03`) |
-| `domain/ParkingFeeCalculatorTest.java` | **U3, U4** (`ParkingFeeCalculator`) | 93 | Sec. 6 (`TC-U3-01..13`), 7 (44 pairwise + 2 delegation), U4 helpers (29), 8 (`DC-04..08`) |
-| `domain/DateValidatorTest.java` | **U9, U10, U11** (`DateValidator`) | 210 | Sec. 6 (`TC-U9`, `TC-U10`, `TC-U11`), 7 (42 + 30 + 36), 8 (`DC-16..36`), 9 (`MC-04..25`) |
-| `domain/InvalidStayExceptionTest.java` | **U8** (`InvalidStayException`) | 2 | Non-null and `null` messages |
-| `domain/InvalidDateExceptionTest.java` | **U12** (`InvalidDateException`) | 2 | Non-null and `null` messages |
-| `ui/ConsoleInputTest.java` | **U5** (`ConsoleInput`) | 24 | 22 input lines (valid, invalid dates, invalid time/format, EOF), 8 (`DC-09..10`) |
-| `ui/ConsoleOutputTest.java` | **U7** (`ConsoleOutput`) | 13 | Output formatting (`showMessage`, `showPrompt`, `showCost`, `showError`) |
-| `ui/ParkingConsoleTest.java` | **U6** (`ParkingConsole`) | 21 | Sec. 6 (`TC-U6-01..05`), 7 (9 Latin-square + 2 EOF), 8 (`DC-11..15`) |
-| **Total** | **U1–U12** | **402** | |
+## 1. Problem Overview
+Calculates the parking stay cost from entry and exit timestamps:
+- First **30 minutes** are free.
+- **€0.05/min** thereafter, rounded up to the next minute when seconds > 0.
+- Daily cap of **€20.00** per 24-hour block (or stay duration rule).
+- Strict input validation on timestamps and decoupled CLI presentation (`SOLID` Maven structure).
 
 ---
 
-## Execution Results (Maven Surefire)
+## 2. Task Division (Three-Pair Rotation)
 
-Command executed:
+| Step | Activity | Pair | Members & GitHub Usernames |
+| :---: | :--- | :---: | :--- |
+| **Step 1** | Program Implementation (Maven + SOLID) | Pair 1 | Antonio Natán Fechete Carpea (`@antoni0C0des`) · Patricia Camacho Rivallo (`@paticama`) |
+| **Step 2** | Test Case Design (EC, BVA, Error Guessing, Each-Use, Pairwise/PICT, Decision, MC/DC) | Pair 2 | Åsta Emilie Bergum (`@Aasta-EB`) · Victoria Rodríguez Álamo (`@[COMPLETAR-Victoria]`) |
+| **Step 3** | JUnit 5 Test Implementation, Surefire & JaCoCo Execution | Pair 3 | Rafael Camilo Rubio Quintero (`@Rafbot5098`) · Alba de la Mata Domínguez (`@[COMPLETAR-Alba]`) |
+
+---
+
+## 3. Test Design Summary (12 Test Units: `U1`–`U12`)
+
+| Criterion | Total Test Cases | Reduction vs. Combinatorial | Target Achieved |
+| :--- | :---: | :---: | :---: |
+| **Combinatorial (Cartesian max)** | 736 | Baseline | — |
+| **Each-Use** | 157 | −78.7% | 100% partitions |
+| **Pairwise (PICT)** | 288 | −60.9% | 100% 2-way pairs |
+| **Decision Coverage** | 36 | — | 100% (21/21 decisions `D1`–`D21`) |
+| **MC/DC Coverage** | 25 compound / 48 project-wide | — | 100% independent conditions |
+
+---
+
+## 4. Build & Coverage Verification
 
 ```bash
-./mvnw test
+mvn clean verify
 ```
-
-| Metric | Value |
-|---|---:|
-| **Tests run** | **402** |
-| **Failures** | **0** |
-| **Errors** | **0** |
-| **Skipped** | **0** |
-| **Build status** | **SUCCESS** |
-
----
-
-## Code Coverage Report (JaCoCo)
-
-Generated at `target/site/jacoco/index.html` (`jacoco-maven-plugin 0.8.16`).
-
-| Class | Instructions | Branches | Lines | Methods |
-|---|---:|---:|---:|---:|
-| `iso2.grupoa01.parking.domain.ParkingFeeCalculator` *(critical)* | 97 / 97 (**100%**) | 12 / 12 (**100%**) | 21 / 21 (**100%**) | 8 / 8 (**100%**) |
-| `iso2.grupoa01.parking.domain.ParkingStay` *(critical)* | 52 / 52 (**100%**) | 8 / 8 (**100%**) | 13 / 13 (**100%**) | 6 / 6 (**100%**) |
-| `iso2.grupoa01.parking.domain.DateValidator` *(critical)* | 182 / 182 (**100%**) | 46 / 46 (**100%**) | 26 / 26 (**100%**) | 10 / 10 (**100%**) |
-| `iso2.grupoa01.parking.domain.InvalidStayException` | 4 / 4 (**100%**) | — | 2 / 2 (**100%**) | 1 / 1 (**100%**) |
-| `iso2.grupoa01.parking.domain.InvalidDateException` | 4 / 4 (**100%**) | — | 2 / 2 (**100%**) | 1 / 1 (**100%**) |
-| `iso2.grupoa01.parking.ui.ParkingConsole` | 72 / 72 (**100%**) | — | 23 / 23 (**100%**) | 3 / 3 (**100%**) |
-| `iso2.grupoa01.parking.ui.ConsoleInput` | 61 / 61 (**100%**) | 2 / 2 (**100%**) | 17 / 17 (**100%**) | 3 / 3 (**100%**) |
-| `iso2.grupoa01.parking.ui.ConsoleOutput` | 29 / 29 (**100%**) | — | 11 / 11 (**100%**) | 5 / 5 (**100%**) |
-| `iso2.grupoa01.parking.App` *(entry point, excluded)* | 0 / 18 (0%) | — | 0 / 3 (0%) | 0 / 1 (0%) |
-| **Total Project** | **501 / 519 (96.5%)** | **68 / 68 (100%)** | **115 / 118 (97.5%)** | **37 / 38 (97.4%)** |
-
----
-
-## Conclusions
-
-- The required **80% minimum coverage threshold** is amply exceeded (**96.5%** instruction coverage, **100%** branch coverage, **97.5%** line coverage, and **97.4%** method coverage).
-- All critical business-logic classes (`ParkingFeeCalculator`, `ParkingStay`, and `DateValidator`) and all UI classes (`ConsoleInput`, `ConsoleOutput`, and `ParkingConsole`) achieve **100% instruction, branch, line, and method coverage**.
-- Only `App.main` remains uncovered because it solely instantiates the dependencies and delegates execution to `ParkingConsole`.
+- **Surefire report:** `target/surefire-reports/`
+- **JaCoCo coverage report:** `target/site/jacoco/index.html`
