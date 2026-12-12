@@ -20,8 +20,8 @@ Calculates the parking stay cost from entry and exit timestamps:
 | Step | Activity | Pair | Members & GitHub Usernames |
 | :---: | :--- | :---: | :--- |
 | **Step 1** | Program Implementation (Maven + SOLID) | Pair 1 | Antonio Natán Fechete Carpea (`@antoni0C0des`) · Patricia Camacho Rivallo (`@paticama`) |
-| **Step 2** | Test Case Design (EC, BVA, Error Guessing, Each-Use, Pairwise/PICT, Decision, MC/DC) | Pair 2 | Åsta Emilie Bergum (`@Aasta-EB`) · Victoria Rodríguez Álamo (`@[COMPLETAR-Victoria]`) |
-| **Step 3** | JUnit 5 Test Implementation, Surefire & JaCoCo Execution | Pair 3 | Rafael Camilo Rubio Quintero (`@Rafbot5098`) · Alba de la Mata Domínguez (`@[COMPLETAR-Alba]`) |
+| **Step 2** | Test Case Design (EC, BVA, Error Guessing, Each-Use, Pairwise/PICT, Decision, MC/DC) | Pair 2 | Åsta Emilie Bergum (`@Aasta-EB`) · Victoria Rodríguez Álamo (`@victoriarodriguez5`) |
+| **Step 3** | JUnit 5 Test Implementation, Surefire & JaCoCo Execution | Pair 3 | Rafael Camilo Rubio Quintero (`@Rafbot5098`) · Alba de la Mata Domínguez (`@AlbaDeLaMata`) |
 
 ---
 
